@@ -70,27 +70,48 @@ function debounce(func, wait = 100) {
 // Sistema de storage
 const Storage = {
   get: (key) => {
+    let value;
     try {
-      return JSON.parse(localStorage.getItem(key));
+      value = localStorage.getItem(key);
     } catch {
-      return localStorage.getItem(key);
+      return null;
+    }
+    try {
+      return JSON.parse(value);
+    } catch {
+      return value;
     }
   },
   
   set: (key, value) => {
-    if (typeof value === 'object') {
-      localStorage.setItem(key, JSON.stringify(value));
-    } else {
-      localStorage.setItem(key, value);
+    try {
+      if (typeof value === 'object') {
+        localStorage.setItem(key, JSON.stringify(value));
+      } else {
+        localStorage.setItem(key, value);
+      }
+      return true;
+    } catch {
+      return false;
     }
   },
   
   remove: (key) => {
-    localStorage.removeItem(key);
+    try {
+      localStorage.removeItem(key);
+      return true;
+    } catch {
+      return false;
+    }
   },
   
   clear: () => {
-    localStorage.clear();
+    try {
+      localStorage.clear();
+      return true;
+    } catch {
+      return false;
+    }
   }
 };
 
@@ -215,14 +236,14 @@ function initTheme() {
   if (!CONFIG.enableThemeToggle) return;
   
   // Verificar tema salvo
-  const savedTheme = localStorage.getItem(CONFIG.themeKey);
+  const savedTheme = Storage.get(CONFIG.themeKey);
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   
   // Definir tema inicial
-  if (savedTheme) {
+  if (savedTheme === 'light' || savedTheme === 'dark') {
     currentTheme = savedTheme;
-  } else if (prefersDark) {
-    currentTheme = 'dark';
+  } else {
+    currentTheme = prefersDark ? 'dark' : 'light';
   }
   
   // Aplicar tema
@@ -240,7 +261,7 @@ function toggleTheme() {
   currentTheme = currentTheme === 'light' ? 'dark' : 'light';
   applyTheme();
   updateThemeIcon();
-  localStorage.setItem(CONFIG.themeKey, currentTheme);
+  Storage.set(CONFIG.themeKey, currentTheme);
   Analytics.trackEvent('theme', 'toggle', currentTheme);
   Logger.info('Tema alterado para:', currentTheme);
 }
