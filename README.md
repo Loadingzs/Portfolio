@@ -5,7 +5,7 @@ Portfólio pessoal para apresentar trajetória, habilidades, projetos e contatos
 ## Recursos presentes
 
 - Seções de apresentação, formação/trajetória, habilidades, projetos, experiência e contato.
-- Alternância de tema com preferência salva no navegador.
+- Alternância de tema com preferência salva quando o armazenamento do navegador está disponível.
 - Menu para telas menores e navegação entre seções.
 - Filtro de projetos por categoria.
 - Animações de entrada e barras de habilidades.
@@ -84,7 +84,7 @@ python -m unittest discover -s tests -p "test_*.py" -v
 node --test tests/script.test.cjs
 ```
 
-Os testes Python verificam o link nativo do currículo, o PDF servido pelo Flask e a URL com prefixo de aplicação. O teste JavaScript usa o módulo de testes do Node.js (18 ou superior), sem pacotes adicionais, para verificar o carregamento do script sem um botão com ID específico. Não há envio de e-mails nem servidor público durante os testes.
+Os testes Python verificam o link nativo do currículo, o PDF servido pelo Flask e a URL com prefixo de aplicação. Os 11 testes JavaScript usam o módulo de testes do Node.js (18 ou superior), sem pacotes adicionais, com DOM simulado. Verificam o carregamento do script, a navegação com armazenamento bloqueado, a alternância de tema sem persistência, as preferências válidas e o fallback para o tema do sistema. Quando o navegador não permite salvar preferências, o tema continua funcionando na sessão atual. Não há envio de e-mails nem servidor público durante os testes.
 
 ## Próximos passos
 
